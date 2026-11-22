@@ -13,6 +13,9 @@ This guide helps new contributors get the project running locally and understand
 
 The easiest way to start the project is using Docker Compose.
 
+Before starting, copy `.env.example` to `.env` and set `JWT_SECRET_KEY` to a
+unique secret (for example, generate one with `openssl rand -base64 48`).
+
 ```bash
 # Start all services (Backend, Frontend, Postgres, Milvus)
 docker compose -f infra/docker-compose.yml up --build
@@ -31,7 +34,8 @@ docker compose -f infra/docker-compose.yml up --build
    uv sync --project backend --group dev
    ```
 2. **Set up environment**:
-   Copy `.env.example` to `.env` and update the values.
+   Copy `.env.example` to `.env` and set `JWT_SECRET_KEY` to a unique secret
+   (for example, generate one with `openssl rand -base64 48`).
 3. **Run migrations**:
    ```bash
    uv run --project backend python -m alembic upgrade head

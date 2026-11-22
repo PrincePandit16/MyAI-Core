@@ -4,7 +4,7 @@ services:
       context: ../backend
     environment:
       LLM_MODE: ${LLM_MODE:-http_tgi}
-      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-local-development-secret-change-before-production}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       TGI_ENDPOINT: ${TGI_ENDPOINT:-http://host.docker.internal:8080/generate}
       LLAMA_BINARY_PATH: ${LLAMA_BINARY_PATH:-/usr/local/bin/llama-cli}

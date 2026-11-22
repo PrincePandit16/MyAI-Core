@@ -29,6 +29,7 @@ docker compose -f infra/docker-compose.yml down
 git clone https://github.com/PrincePandit16/MyAI-Core.git
 cd MyAI-Core
 cp .env.example .env
+# Set JWT_SECRET_KEY in .env to a unique secret generated with: openssl rand -base64 48
 docker compose -f infra/docker-compose.yml up --build
 ```
 

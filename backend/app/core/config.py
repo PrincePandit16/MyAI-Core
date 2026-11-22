@@ -1,8 +1,7 @@
-import secrets
 from functools import lru_cache
 from typing import Literal
 
-from pydantic.v1 import BaseSettings, Field
+from pydantic.v1 import BaseSettings, Field, validator
 
 
 class Settings(BaseSettings):
@@ -11,9 +10,15 @@ class Settings(BaseSettings):
     database_url: str = (
         "postgresql+psycopg://assistant:change-me@localhost:5432/assistant"
     )
-    jwt_secret_key: str = Field(default_factory=lambda: secrets.token_urlsafe(32))
+    jwt_secret_key: str
     jwt_access_token_expire_minutes: int = 30
     cookie_secure: bool = False
+
+    @validator("jwt_secret_key")
+    def validate_jwt_secret_key(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("JWT_SECRET_KEY must not be empty")
+        return value
 
     # Telemetry
     telemetry_enabled: bool = False
