@@ -12,9 +12,8 @@ class CalendarConnector(BaseConnector):
     """
 
     def __init__(self):
-        # In a real implementation, these would be loaded from env vars
-        self.client_id = "YOUR_GOOGLE_CLIENT_ID"
-        self.client_secret = "YOUR_GOOGLE_CLIENT_SECRET"
+        self.client_id: str | None = None
+        self.client_secret: str | None = None
 
     async def authorize(self, user_id: str) -> bool:
         """
