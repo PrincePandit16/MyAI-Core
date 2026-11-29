@@ -7,15 +7,17 @@ backend_path = str(Path(__file__).resolve().parents[1])
 if backend_path not in sys.path:
     sys.path.insert(0, backend_path)
 
-from app.core.config import Settings
-from app.services.embedding import EmbeddingService
-from app.services.vector_store import VectorStore
+from app.core.config import Settings  # noqa: E402
+from app.services.embedding import EmbeddingService  # noqa: E402
+from app.services.vector_store import VectorStore  # noqa: E402
 
 CHUNK_SIZE = 1200
 
 
 def _split_text(text: str) -> list[str]:
-    paragraphs = [paragraph.strip() for paragraph in text.splitlines() if paragraph.strip()]
+    paragraphs = [
+        paragraph.strip() for paragraph in text.splitlines() if paragraph.strip()
+    ]
     chunks: list[str] = []
     current = ""
 
@@ -93,7 +95,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         token=settings.milvus_token,
     )
     count = index_directory(args.directory, embedding_service, vector_store)
-    print(f"Indexed {count} Markdown document chunk(s) into {settings.milvus_collection_name!r}.")
+    print(
+        f"Indexed {count} Markdown document chunk(s) into "
+        f"{settings.milvus_collection_name!r}."
+    )
     return 0
 
 

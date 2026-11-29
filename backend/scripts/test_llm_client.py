@@ -6,8 +6,8 @@ backend_path = str(Path(__file__).resolve().parents[1])
 if backend_path not in sys.path:
     sys.path.insert(0, backend_path)
 
-from app.core.config import Settings
-from app.services.llm_client import LLMClient
+from app.core.config import Settings  # noqa: E402
+from app.services.llm_client import LLMClient  # noqa: E402
 
 settings = Settings(_env_file=Path(backend_path) / ".env")
 llm_client = LLMClient(settings)

@@ -31,7 +31,7 @@ jobs:
 
     - name: Run Linters
       run: |
-        uv run --project backend isort .
+        uv run --project backend isort --check-only .
         uv run --project backend black --check .
         uv run --project backend flake8 backend
 
