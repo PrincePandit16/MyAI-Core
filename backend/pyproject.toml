@@ -21,7 +21,6 @@ dependencies = [
     "uvicorn[standard]>=0.30,<1",
     # Passlib 1.7.4's bcrypt backend self-test is incompatible with bcrypt 5.
     "bcrypt>=4,<4.1",
-    "pytest-asyncio>=1.4.1",
     "prometheus-client>=0.26.0",
 ]
 
@@ -31,6 +30,7 @@ dev = [
     "flake8==7.0.0",
     "isort==5.13.2",
     "pytest>=8,<9",
+    "pytest-asyncio>=1.4.1",
 ]
 
 [tool.uv]
